@@ -1,0 +1,12 @@
+{
+  "about": "The modules people can find under Settings, Modules, Add a module. Each one is a link Sadify can add; modules/README.md says what that link has to answer.",
+  "modules": [
+    {
+      "name": "YouTube Vibe & Suggestions",
+      "description": "Account-personalized YouTube Music suggestion & strict mood engine with 4-tab dual-shader Vibe Studio, interactive Up Next Queue Radar, and Quick Tuner.",
+      "url": "https://raw.githubusercontent.com/starpayorg-sketch/Sadify-Releases/main/modules/youtube-suggestions/manifest.json",
+      "adds": ["integration"],
+      "author": "Sadify"
+    }
+  ]
+}
