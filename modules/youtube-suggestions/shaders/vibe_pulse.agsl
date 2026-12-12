@@ -1,0 +1,41 @@
+uniform float2 size;
+uniform float time;
+uniform float2 touch;
+uniform float pressed;
+layout(color) uniform half4 accent;
+
+half4 main(float2 fragCoord) {
+    float2 res = max(size, float2(1.0, 1.0));
+    float2 uv = (fragCoord - 0.5 * res) / min(res.x, res.y);
+    float2 n = fragCoord / res;
+
+    // Touch gravity well & ripple
+    float2 t = touch.x >= 0.0 ? (touch - 0.5 * res) / min(res.x, res.y) : float2(0.28 * cos(time * 0.45), 0.14 * sin(time * 0.6));
+    float dTouch = length(uv - t);
+    float ripple = sin(dTouch * 16.0 - time * 5.0) * exp(-dTouch * 3.4) * (0.28 + 0.72 * pressed);
+
+    // Dual flowing YouTube Crimson & Warm Amber energy ribbons
+    float waveA = sin(uv.x * 3.8 + time * 1.15 + cos(uv.y * 2.4 - time * 0.7)) * 0.22;
+    float waveB = cos(uv.x * 2.6 - time * 0.85 + sin(uv.y * 3.1 + time * 0.5)) * 0.18;
+    float bandA = exp(-abs(uv.y - waveA) * 7.5);
+    float bandB = exp(-abs(uv.y + waveB * 0.85) * 9.0);
+
+    // Subtle sonar pulse rings from center
+    float r = length(uv);
+    float rings = pow(max(0.0, sin(r * 14.0 - time * 2.6)), 6.0) * exp(-r * 1.8) * 0.42;
+
+    float3 crimson = float3(0.96, 0.13, 0.24);
+    float3 coral = float3(1.0, 0.36, 0.22);
+    float3 deepBg = float3(0.055, 0.045, 0.068) + float3(0.03, 0.01, 0.02) * (1.0 - n.y);
+    float3 tint = mix(crimson, float3(accent.rgb), 0.32);
+
+    float3 col = deepBg;
+    col += tint * bandA * 0.78;
+    col += mix(coral, tint, 0.4) * bandB * 0.55;
+    col += float3(1.0, 0.48, 0.42) * (rings + max(0.0, ripple) * 0.65);
+
+    // Soft edge vignette
+    float vig = 1.0 - smoothstep(0.45, 1.35, length(n - 0.5) * 1.45);
+    col *= 0.82 + 0.18 * vig;
+    return half4(clamp(col, 0.0, 1.0), 1.0);
+}
