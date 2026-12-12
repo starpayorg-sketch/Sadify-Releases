@@ -1,17 +1,382 @@
 {
   "id": "youtube-suggestions",
   "name": "YouTube Vibe & Suggestions",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "author": "Sadify",
   "url": "https://raw.githubusercontent.com/starpayorg-sketch/Sadify-Releases/main/modules/youtube-suggestions",
   "website": "https://music.youtube.com",
   "icon": "assets/icon.png",
   "banner": "assets/banner.png",
-  "description": "Advanced standalone YouTube Music suggestion & vibe suite for Sadify. Features account-personalized strict mood/queue locking, live dual-shader 4-tab Vibe Studio, over-player interactive Tree Queue Radar sheet, Player Quick Tuner, and optional Cinematic Artist Hub.",
+  "description": "CSS-styled & animated YouTube Music Vibe Suite for Sadify. Features glassmorphism shaders, CSS keyframes & beat-reactive Vibe Studio Player, liquid-glass nav bar, compact animated mini player, 2-column bubble grid menu, 4-tab Vibe Studio & interactive Up Next Queue Radar.",
   "category": "integrations",
-  "flairs": ["YouTube Engine", "Vibe Studio", "Queue Radar"],
+  "flairs": ["YouTube Engine", "CSS & Motion", "Liquid Glass"],
   "resources": ["home", "recommendations", "radio", "made_for_you", "playlists", "history"],
   "engine": "youtube_innertube",
+  "glass": {
+    "shader": "shaders/glass.agsl",
+    "blur": 12,
+    "margin": 18,
+    "outline": true,
+    "shadow": true,
+    "fallback": {
+      "tint": "#D2110C15",
+      "rim": "#44FF355E",
+      "sheen": 0.14
+    }
+  },
+  "bar": {
+    "tabs": [
+      "home",
+      "search",
+      { "page": "vibe-studio", "icon": "assets/ic_studio.png", "label": "Vibe" },
+      "library",
+      "settings"
+    ],
+    "height": 62,
+    "side": 18,
+    "corner": 24,
+    "glass": true,
+    "colors": ["#38170910", "#380B0810"],
+    "shader": "shaders/bar_wave.agsl",
+    "labels": "selected",
+    "iconSize": 22,
+    "color": "#B8FFFFFF",
+    "active": "#FF355E",
+    "indicator": { "type": "pill", "color": "#44FF355E", "corner": 20, "stroke": 1 },
+    "drag": true,
+    "keyframes": {
+      "squish": {
+        "0%": { "scaleX": 1.0, "scaleY": 1.0 },
+        "45%": { "scaleX": 1.18, "scaleY": 0.84 },
+        "100%": { "scaleX": 1.0, "scaleY": 1.0 }
+      },
+      "hop": {
+        "0%": { "y": 0, "scale": 0.94 },
+        "45%": { "y": -6, "scale": 1.10 },
+        "100%": { "y": 0, "scale": 1.0 }
+      },
+      "breathe": {
+        "0%": { "scale": 1.0 },
+        "50%": { "scale": 1.06 },
+        "100%": { "scale": 1.0 }
+      }
+    },
+    "press": { "keyframes": "squish", "duration": 240 },
+    "select": { "keyframes": "hop", "duration": 380, "easing": "back" },
+    "idle": { "keyframes": "breathe", "duration": 2600 },
+    "outline": true,
+    "shadow": true
+  },
+  "mini": {
+    "name": "Vibe Mini",
+    "padding": 10,
+    "keyframes": {
+      "popTile": {
+        "0%": { "scale": 0.88, "opacity": 0.4 },
+        "100%": { "scale": 1.0, "opacity": 1.0 }
+      },
+      "pulseBtn": {
+        "0%": { "scale": 1.0 },
+        "50%": { "scale": 1.14 },
+        "100%": { "scale": 1.0 }
+      }
+    },
+    "styles": {
+      "title": { "size": 14, "weight": "bold", "enter": { "keyframes": "popTile", "duration": 360, "on": "song" } },
+      "artist": { "size": 12, "color": "inkSoft" }
+    },
+    "blocks": [
+      {
+        "type": "row",
+        "gap": 10,
+        "blocks": [
+          {
+            "type": "column",
+            "gap": 1,
+            "blocks": [
+              { "type": "title" },
+              { "type": "artist" }
+            ]
+          },
+          { "type": "button", "action": "playPause", "size": 34, "on": { "play": { "keyframes": "pulseBtn", "duration": 320 } } },
+          { "type": "button", "openSheet": "vibe_queue_radar", "image": "assets/ic_queue.png", "size": 32, "fill": "#22FFFFFF" },
+          { "type": "button", "action": "next", "size": 32 }
+        ]
+      }
+    ]
+  },
+  "menu": {
+    "layout": "grid",
+    "columns": 2,
+    "dim": 0.72,
+    "backdropBlur": 18,
+    "glass": 20,
+    "fill": ["#DC160B12", "#DC0B090E"],
+    "activeFill": "#FF2A54",
+    "ink": "#FFFFFF",
+    "labelColor": "#FFFFFF",
+    "corner": 20,
+    "stroke": 1,
+    "strokeColor": "#33FFFFFF",
+    "gap": 10,
+    "atBottom": true,
+    "showDefaults": true
+  },
+  "sheet": {
+    "surface": "#EE110C14",
+    "rowSurface": "#1CFFFFFF",
+    "ink": "#FFFFFF",
+    "accent": "#FF2A54",
+    "corner": 28,
+    "rowCorner": 18,
+    "dim": 0.65,
+    "glass": 22,
+    "stroke": 1,
+    "strokeColor": "#28FFFFFF"
+  },
+  "floating": {
+    "bubble": ["#EB180B13", "#EB0A080E"],
+    "gradient": "diagonal",
+    "ink": "#FFFFFF",
+    "waiting": "#88FFFFFF",
+    "soft": "#CCFF9EB5",
+    "corner": 20,
+    "tail": true,
+    "border": 1,
+    "borderColor": "#44FF355E",
+    "coverShape": "rounded",
+    "coverCorner": 12,
+    "progressColor": "#FF355E",
+    "trackColor": "#33FFFFFF"
+  },
+  "theme": {
+    "corners": "sadify",
+    "colors": {
+      "accent": "#FF2A54"
+    },
+    "press": "flicker",
+    "blur": { "enabled": true },
+    "coverTint": true,
+    "dropdown": { "style": "outlined", "chevron": "⌄", "chevronOpen": "⌃" }
+  },
+  "players": [
+    {
+      "id": "vibe-studio-player",
+      "name": "Vibe Motion Studio",
+      "background": { "type": "blurredCover", "blur": 52, "dim": 0.44 },
+      "padding": 24,
+      "align": "center",
+      "scroll": false,
+      "menuStyle": {
+        "layout": "grid",
+        "columns": 2,
+        "dim": 0.72,
+        "backdropBlur": 18,
+        "glass": 20,
+        "atBottom": true
+      },
+      "keyframes": {
+        "coverIn": {
+          "0%": { "scale": 0.84, "opacity": 0.0, "blur": 10 },
+          "65%": { "scale": 1.03, "opacity": 1.0, "easing": "easeOut" },
+          "100%": { "scale": 1.0, "opacity": 1.0 }
+        },
+        "bassPulse": {
+          "0%": { "scale": 1.0 },
+          "50%": { "scale": 1.04 },
+          "100%": { "scale": 1.0 }
+        },
+        "titleRise": {
+          "0%": { "y": 14, "opacity": 0.0 },
+          "100%": { "y": 0, "opacity": 1.0 }
+        },
+        "heartbeat": {
+          "0%": { "scale": 1.0 },
+          "35%": { "scale": 1.28 },
+          "70%": { "scale": 0.94 },
+          "100%": { "scale": 1.0 }
+        },
+        "floatBadge": {
+          "0%": { "y": 0 },
+          "50%": { "y": -4 },
+          "100%": { "y": 0 }
+        }
+      },
+      "styles": {
+        "title": {
+          "size": 24,
+          "weight": "bold",
+          "enter": { "keyframes": "titleRise", "duration": 420, "on": "song", "easing": "easeOut" }
+        },
+        "artist": {
+          "size": 15,
+          "color": "inkSoft",
+          "enter": { "type": "rise", "delay": 70, "duration": 360 }
+        },
+        ".vibe-card": {
+          "glass": { "blur": 22, "tint": "#260E0912", "outline": "#38FFFFFF" },
+          "corner": 24,
+          "padding": 14
+        },
+        ".sink": {
+          "states": {
+            "@paused": { "scale": 0.93, "opacity": 0.72 }
+          },
+          "transition": "spring"
+        },
+        ".glow-btn": {
+          "fill": "#28FF2A54",
+          "color": "#FFFFFF",
+          "states": {
+            "@liked": { "scale": 1.12 }
+          },
+          "transition": "spring"
+        }
+      },
+      "header": [
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "VIBE ENGINE · {$vibe_mode}",
+              "size": 11,
+              "weight": "bold",
+              "color": "#FF6B8A",
+              "upper": true,
+              "animate": { "keyframes": "floatBadge", "duration": 3000 }
+            },
+            { "type": "space", "grow": true },
+            { "type": "button", "sheetPage": "vibe-quick-tuner", "image": "assets/ic_tuner.png", "size": 32, "fill": "#26FFFFFF" },
+            { "type": "button", "openSheet": "vibe_queue_radar", "image": "assets/ic_queue.png", "size": 32, "fill": "#26FFFFFF" }
+          ]
+        }
+      ],
+      "blocks": [
+        { "type": "space", "grow": true },
+        {
+          "type": "cover",
+          "shape": "rounded",
+          "corner": 24,
+          "size": 0.80,
+          "shadow": true,
+          "class": "sink",
+          "enter": { "keyframes": "coverIn", "duration": 520, "on": "song", "easing": "back" },
+          "animate": { "keyframes": "bassPulse", "clock": "bass", "duration": 850 }
+        },
+        { "type": "space", "size": 18 },
+        {
+          "type": "visualizer",
+          "style": "wave",
+          "count": 32,
+          "height": 30,
+          "color": "accent",
+          "round": true,
+          "class": "sink"
+        },
+        { "type": "space", "size": 14 },
+        {
+          "type": "row",
+          "gap": 12,
+          "blocks": [
+            {
+              "type": "column",
+              "gap": 4,
+              "blocks": [
+                { "type": "title", "class": "sink" },
+                { "type": "artist" }
+              ]
+            },
+            {
+              "type": "button",
+              "action": "like",
+              "size": 44,
+              "class": "glow-btn",
+              "on": { "like": { "keyframes": "heartbeat", "duration": 520 } }
+            }
+          ]
+        },
+        { "type": "space", "size": 16 },
+        { "type": "progress", "style": "pill", "color": "#FF2A54", "track": "#30FFFFFF", "times": true, "seek": true },
+        { "type": "space", "size": 16 },
+        { "type": "controls", "size": 58 },
+        { "type": "space", "size": 14 },
+        {
+          "type": "row",
+          "gap": 12,
+          "blocks": [
+            { "type": "space", "grow": true },
+            { "type": "button", "action": "shuffle", "size": 42, "fill": "#1EFFFFFF" },
+            { "type": "button", "action": "lyrics", "size": 42, "fill": "#1EFFFFFF" },
+            { "type": "button", "openSheet": "vibe_queue_radar", "image": "assets/ic_queue.png", "size": 42, "fill": "#28FF2A54" },
+            { "type": "button", "action": "repeat", "size": 42, "fill": "#1EFFFFFF" },
+            { "type": "button", "action": "otherMenu", "size": 42, "fill": "#1EFFFFFF" },
+            { "type": "space", "grow": true }
+          ]
+        },
+        { "type": "space", "grow": true }
+      ],
+      "variants": [
+        {
+          "id": "aura-shader",
+          "name": "Crimson Aura Shader",
+          "background": { "type": "shader", "shader": "shaders/vibe_pulse.agsl", "fallback": { "type": "darkGradient" } },
+          "dim": 0.25
+        },
+        {
+          "id": "vinyl-pulse",
+          "name": "Spinning Vinyl Glass",
+          "background": { "type": "blurredCover", "blur": 64, "dim": 0.56 },
+          "blocks": [
+            { "type": "space", "grow": true },
+            {
+              "type": "cover",
+              "shape": "circle",
+              "size": 0.76,
+              "spin": true,
+              "spinSpeed": 0.9,
+              "shadow": true,
+              "class": "sink",
+              "enter": { "keyframes": "coverIn", "duration": 520, "on": "song", "easing": "back" },
+              "animate": { "keyframes": "bassPulse", "clock": "bass", "duration": 850 }
+            },
+            { "type": "space", "size": 16 },
+            { "type": "visualizer", "style": "mirror", "count": 28, "height": 34, "color": "accent", "round": true },
+            { "type": "space", "size": 14 },
+            { "type": "title", "class": "sink" },
+            { "type": "artist" },
+            { "type": "space", "size": 14 },
+            { "type": "progress", "style": "line", "color": "#FF2A54", "times": true, "seek": true },
+            { "type": "space", "size": 16 },
+            { "type": "controls", "size": 56 },
+            { "type": "space", "grow": true }
+          ]
+        }
+      ],
+      "queuePage": {
+        "background": { "type": "blurredCover", "blur": 56, "dim": 0.65 },
+        "padding": 20,
+        "blocks": [
+          { "type": "text", "text": "UP NEXT · VIBE {$vibe_mode}", "size": 12, "weight": "bold", "color": "#FF6B8A", "upper": true },
+          { "type": "space", "size": 10 },
+          {
+            "type": "queue",
+            "style": "tree",
+            "limit": 60,
+            "times": true,
+            "numbers": true,
+            "showCurrent": true,
+            "showHistory": true,
+            "collapsible": true,
+            "reorder": true,
+            "remove": true,
+            "tap": "play"
+          }
+        ]
+      }
+    }
+  ],
   "settings": [
     {
       "key": "vibe_mode",
@@ -67,7 +432,7 @@
         { "value": "vibe", "label": "Vibe & Mood" },
         { "value": "library", "label": "YT & Library" },
         { "value": "radar", "label": "Taste Radar" },
-        { "value": "tune", "label": "Engine & Tuning" }
+        { "value": "tune", "label": "UI & Engine" }
       ]
     },
     {
@@ -118,15 +483,32 @@
   "sheets": {
     "vibe_queue_radar": {
       "look": "own",
-      "height": 0.86,
+      "height": 0.88,
       "corner": 28,
-      "veil": 0.62,
+      "veil": 0.66,
       "padding": 18,
       "handle": true,
       "background": {
         "type": "blurredcover",
-        "blur": 50,
-        "dim": 0.58
+        "blur": 54,
+        "dim": 0.60
+      },
+      "keyframes": {
+        "cardIn": {
+          "0%": { "y": 14, "scale": 0.94, "opacity": 0.0 },
+          "100%": { "y": 0, "scale": 1.0, "opacity": 1.0 }
+        },
+        "beatGlow": {
+          "0%": { "scale": 1.0 },
+          "50%": { "scale": 1.03 },
+          "100%": { "scale": 1.0 }
+        }
+      },
+      "styles": {
+        "title": { "size": 17, "weight": "bold", "enter": { "keyframes": "cardIn", "duration": 360 } },
+        "artist": { "size": 13, "color": "inkSoft" },
+        ".glass-btn": { "size": 42, "fill": "#22FFFFFF" },
+        ".mood-chip": { "size": 40, "fill": "#22FF2A54" }
       },
       "blocks": [
         {
@@ -136,16 +518,17 @@
             {
               "type": "image",
               "image": "{cover}",
-              "width": 52,
-              "height": 52,
-              "corner": 12
+              "width": 54,
+              "height": 54,
+              "corner": 14,
+              "animate": { "keyframes": "beatGlow", "clock": "bass", "duration": 900 }
             },
             {
               "type": "column",
               "gap": 2,
               "blocks": [
-                { "type": "title", "size": 17, "weight": "bold" },
-                { "type": "artist", "size": 13 }
+                { "type": "title" },
+                { "type": "artist" }
               ]
             },
             {
@@ -161,8 +544,8 @@
         {
           "type": "visualizer",
           "style": "wave",
-          "count": 28,
-          "height": 38,
+          "count": 30,
+          "height": 34,
           "color": "accent",
           "round": true
         },
@@ -170,8 +553,8 @@
         {
           "type": "queue",
           "style": "tree",
-          "limit": 40,
-          "height": 340,
+          "limit": 45,
+          "height": 330,
           "times": true,
           "numbers": true,
           "showCurrent": true,
@@ -186,11 +569,11 @@
           "type": "row",
           "gap": 10,
           "blocks": [
-            { "type": "button", "action": "shuffle", "size": 44 },
-            { "type": "button", "action": "like", "size": 44 },
-            { "type": "button", "action": "radio", "size": 44 },
-            { "type": "button", "action": "sleepTimer", "size": 44 },
-            { "type": "button", "action": "equalizer", "size": 44 }
+            { "type": "button", "action": "shuffle", "class": "glass-btn" },
+            { "type": "button", "action": "like", "class": "mood-chip" },
+            { "type": "button", "action": "radio", "class": "glass-btn" },
+            { "type": "button", "sheet": "sleepTimer", "class": "glass-btn" },
+            { "type": "button", "sheetPage": "vibe-quick-tuner", "image": "assets/ic_tuner.png", "class": "mood-chip" }
           ]
         }
       ]
@@ -200,7 +583,7 @@
     {
       "id": "vibe-studio",
       "title": "Vibe Studio",
-      "subtitle": "Account Mood Engine, Library & Queue Radar",
+      "subtitle": "CSS Motion, Liquid Glass & Mood Engine",
       "icon": "assets/ic_studio.png",
       "inSettings": true,
       "background": {
@@ -212,8 +595,8 @@
         {
           "type": "image",
           "image": "assets/banner.png",
-          "height": 144,
-          "corner": 22
+          "height": 142,
+          "corner": 24
         },
         {
           "type": "heading",
@@ -221,18 +604,18 @@
         },
         {
           "type": "text",
-          "text": "Mode: {$vibe_mode} · Order: {$account_priority} · Discovery: {$discovery_balance}"
+          "text": "Vibe: {$vibe_mode} · Feed: {$account_priority} · Discovery: {$discovery_balance}"
         },
         {
           "type": "tabs",
           "key": "studio_tab",
-          "glass": 22,
-          "corner": 18,
+          "glass": 24,
+          "corner": 20,
           "tabs": [
             { "value": "vibe", "label": "Vibe & Mood" },
             { "value": "library", "label": "YT & Library" },
             { "value": "radar", "label": "Taste Radar" },
-            { "value": "tune", "label": "Engine" }
+            { "value": "tune", "label": "UI & Engine" }
           ]
         },
         {
@@ -242,22 +625,24 @@
           "blocks": [
             {
               "type": "card",
-              "glass": 24,
-              "corner": 22,
+              "glass": 26,
+              "corner": 24,
               "padding": 14,
+              "stroke": 1,
+              "strokeColor": "#33FF355E",
               "blocks": [
                 {
                   "type": "shader",
                   "shader": "shaders/vibe_pulse.agsl",
-                  "height": 120,
+                  "height": 116,
                   "corner": 16,
                   "fallback": "#230A13"
                 },
                 { "type": "space", "size": 10 },
                 {
                   "type": "nowPlaying",
-                  "glass": 14,
-                  "corner": 16,
+                  "glass": 16,
+                  "corner": 18,
                   "showControls": true,
                   "showLyrics": true
                 }
@@ -285,6 +670,7 @@
                   "icon": "assets/ic_tuner.png",
                   "filled": false,
                   "corner": 18,
+                  "glass": 20,
                   "set": { "key": "vibe_mode", "value": "emotional" }
                 }
               ]
@@ -298,6 +684,7 @@
                   "text": "Energize",
                   "filled": false,
                   "corner": 18,
+                  "glass": 20,
                   "set": { "key": "vibe_mode", "value": "energize" }
                 },
                 {
@@ -305,6 +692,7 @@
                   "text": "Feel Good",
                   "filled": false,
                   "corner": 18,
+                  "glass": 20,
                   "set": { "key": "vibe_mode", "value": "feel_good" }
                 }
               ]
@@ -318,6 +706,7 @@
                   "text": "Relax & Chill",
                   "filled": false,
                   "corner": 18,
+                  "glass": 20,
                   "set": { "key": "vibe_mode", "value": "chill" }
                 },
                 {
@@ -325,6 +714,7 @@
                   "text": "Focus Flow",
                   "filled": false,
                   "corner": 18,
+                  "glass": 20,
                   "set": { "key": "vibe_mode", "value": "focus" }
                 }
               ]
@@ -334,6 +724,7 @@
               "text": "Party & Club Energy",
               "filled": false,
               "corner": 18,
+              "glass": 20,
               "set": { "key": "vibe_mode", "value": "party" }
             },
             {
@@ -365,6 +756,7 @@
                   "icon": "assets/ic_mix.png",
                   "filled": false,
                   "corner": 18,
+                  "glass": 20,
                   "search": "{nowArtist} {nowTitle} mix"
                 }
               ]
@@ -378,6 +770,7 @@
                   "text": "Moods & Genres",
                   "filled": false,
                   "corner": 18,
+                  "glass": 20,
                   "route": "mood_and_genres"
                 },
                 {
@@ -385,6 +778,7 @@
                   "text": "Explore Feed",
                   "filled": false,
                   "corner": 18,
+                  "glass": 20,
                   "route": "explore"
                 }
               ]
@@ -399,8 +793,8 @@
             {
               "type": "searchBar",
               "placeholder": "Search YouTube songs, mixes & artists",
-              "glass": 22,
-              "corner": 22
+              "glass": 24,
+              "corner": 24
             },
             {
               "type": "heading",
@@ -411,7 +805,7 @@
               "layout": "grid",
               "columns": 3,
               "limit": 9,
-              "corner": 14,
+              "corner": 16,
               "empty": "Play or pin songs to light up Quick Picks"
             },
             {
@@ -437,7 +831,7 @@
               "layout": "list",
               "limit": 20,
               "searchable": true,
-              "glass": 18
+              "glass": 20
             }
           ]
         },
@@ -452,8 +846,8 @@
             },
             {
               "type": "stats",
-              "glass": 22,
-              "corner": 22,
+              "glass": 24,
+              "corner": 24,
               "showLibrary": true
             },
             {
@@ -476,7 +870,7 @@
               "layout": "list",
               "limit": 12,
               "numbers": true,
-              "glass": 18
+              "glass": 20
             },
             {
               "type": "heading",
@@ -487,7 +881,7 @@
               "source": "recent",
               "layout": "list",
               "limit": 10,
-              "glass": 18
+              "glass": 20
             }
           ]
         },
@@ -498,47 +892,53 @@
           "blocks": [
             {
               "type": "heading",
-              "text": "Playback & Queue Engine"
+              "text": "CSS Look, Glass & Player"
             },
             {
               "type": "appSetting",
-              "key": "autoloadmore",
-              "glass": 20,
+              "key": "playerstyle",
+              "glass": 22,
               "corner": 20
             },
             {
               "type": "appSetting",
-              "key": "persistentshuffle",
-              "glass": 20,
+              "key": "bottombar",
+              "glass": 22,
               "corner": 20
             },
             {
               "type": "appSetting",
-              "key": "skipblend",
-              "glass": 20,
-              "corner": 20
-            },
-            {
-              "type": "appSetting",
-              "key": "audionormalization",
-              "glass": 20,
-              "corner": 20
-            },
-            {
-              "type": "appSetting",
-              "key": "skipsilence",
-              "glass": 20,
+              "key": "blurstrength",
+              "glass": 22,
               "corner": 20
             },
             {
               "type": "appSetting",
               "key": "dynamictheme",
-              "glass": 20,
+              "glass": 22,
               "corner": 20
             },
             {
               "type": "heading",
-              "text": "Optional Visual Add-on"
+              "text": "Playback & Queue Behaviour"
+            },
+            {
+              "type": "appSetting",
+              "key": "autoloadmore",
+              "glass": 22,
+              "corner": 20
+            },
+            {
+              "type": "appSetting",
+              "key": "persistentshuffle",
+              "glass": 22,
+              "corner": 20
+            },
+            {
+              "type": "appSetting",
+              "key": "skipblend",
+              "glass": 22,
+              "corner": 20
             },
             { "type": "setting", "key": "enable_artist_takeover" },
             {
@@ -556,10 +956,10 @@
             },
             {
               "type": "settingsLink",
-              "target": "audio_lab",
-              "title": "Audio Lab & Equalizer",
-              "subtitle": "Tune EQ curves, crossmix, and spatial sound",
-              "icon": "assets/ic_tuner.png",
+              "target": "customisation_settings",
+              "title": "Appearance & Glass Settings",
+              "subtitle": "Pick player styles, blur shaders & liquid glass",
+              "icon": "assets/ic_studio.png",
               "glass": 22,
               "corner": 22
             },
@@ -568,7 +968,7 @@
               "target": "modules",
               "title": "Module Manager",
               "subtitle": "Check module updates or manage installed packs",
-              "icon": "assets/ic_studio.png",
+              "icon": "assets/ic_tuner.png",
               "glass": 22,
               "corner": 22
             }
@@ -583,8 +983,9 @@
       "icon": "assets/ic_tuner.png",
       "inSettings": false,
       "background": {
-        "type": "fill",
-        "colors": ["#190B11", "#0B090E"]
+        "type": "shader",
+        "shader": "shaders/mood_backdrop.agsl",
+        "fallback": ["#190B11", "#0B090E"]
       },
       "blocks": [
         {
@@ -611,6 +1012,7 @@
               "text": "Sad",
               "filled": false,
               "corner": 16,
+              "glass": 18,
               "set": { "key": "vibe_mode", "value": "emotional" }
             }
           ]
@@ -624,6 +1026,7 @@
               "text": "Energize",
               "filled": false,
               "corner": 16,
+              "glass": 18,
               "set": { "key": "vibe_mode", "value": "energize" }
             },
             {
@@ -631,6 +1034,7 @@
               "text": "Feel Good",
               "filled": false,
               "corner": 16,
+              "glass": 18,
               "set": { "key": "vibe_mode", "value": "feel_good" }
             }
           ]
@@ -644,6 +1048,7 @@
               "text": "Chill",
               "filled": false,
               "corner": 16,
+              "glass": 18,
               "set": { "key": "vibe_mode", "value": "chill" }
             },
             {
@@ -651,6 +1056,7 @@
               "text": "Focus",
               "filled": false,
               "corner": 16,
+              "glass": 18,
               "set": { "key": "vibe_mode", "value": "focus" }
             },
             {
@@ -658,6 +1064,7 @@
               "text": "Party",
               "filled": false,
               "corner": 16,
+              "glass": 18,
               "set": { "key": "vibe_mode", "value": "party" }
             }
           ]
@@ -676,6 +1083,7 @@
               "text": "Familiar",
               "filled": false,
               "corner": 16,
+              "glass": 18,
               "set": { "key": "discovery_balance", "value": "familiar" }
             },
             {
@@ -690,6 +1098,7 @@
               "text": "Fresh",
               "filled": false,
               "corner": 16,
+              "glass": 18,
               "set": { "key": "discovery_balance", "value": "discover" }
             }
           ]
@@ -713,6 +1122,7 @@
               "icon": "assets/ic_studio.png",
               "filled": false,
               "corner": 18,
+              "glass": 18,
               "page": "vibe-studio"
             }
           ]
@@ -763,6 +1173,7 @@
               "icon": "assets/ic_studio.png",
               "filled": false,
               "corner": 18,
+              "glass": 20,
               "page": "vibe-studio"
             }
           ]
@@ -782,7 +1193,8 @@
           "source": "subject",
           "layout": "list",
           "limit": 20,
-          "numbers": true
+          "numbers": true,
+          "glass": 20
         },
         {
           "type": "heading",
