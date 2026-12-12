@@ -1,0 +1,50 @@
+uniform shader content;
+uniform float2 size;
+uniform float margin;
+uniform float radius;
+uniform float density;
+uniform float kind;
+uniform float4 pill;
+uniform float pillShown;
+uniform float pillLift;
+layout(color) uniform half4 chrome;
+layout(color) uniform half4 accent;
+
+float sdRoundBox(float2 p, float2 b, float r) {
+    float2 q = abs(p) - b + r;
+    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+}
+
+half4 main(float2 p) {
+    float2 c = size * 0.5;
+    float d = sdRoundBox(p - c, c - margin, radius);
+    float4 color = float4(content.eval(p));
+
+    // Deep tinted obsidian chrome over blurred backdrop
+    float4 tintCol = float4(chrome);
+    color.rgb = mix(color.rgb, tintCol.rgb * color.a, 0.42);
+
+    // Specular crimson-silver rim highlight along inner glass edge
+    float edge = 1.0 - smoothstep(0.0, 1.35 * density, -d);
+    float3 rimColor = mix(float3(1.0), float3(float4(accent).rgb), 0.35);
+    color.rgb = mix(color.rgb, rimColor * color.a, edge * 0.42);
+
+    // Subtle specular sheen inside lit navigation tab pill
+    if (pillShown > 0.05 && pill.z > pill.x) {
+        float2 pCenter = float2((pill.x + pill.z) * 0.5, (pill.y + pill.w) * 0.5);
+        float2 pHalf = float2((pill.z - pill.x) * 0.5, (pill.w - pill.y) * 0.5);
+        float pd = sdRoundBox(p - pCenter, pHalf, min(pHalf.y, radius));
+        float insidePill = 1.0 - smoothstep(-1.0 * density, 1.5 * density, pd);
+        float pillRim = (1.0 - smoothstep(0.0, 1.4 * density, abs(pd))) * pillShown;
+        color.rgb += float4(accent).rgb * color.a * insidePill * (0.09 + 0.08 * pillLift);
+        color.rgb = mix(color.rgb, rimColor * color.a, pillRim * 0.38);
+    }
+
+    // Mini player accent bottom underline separator
+    if (kind > 0.5 && kind < 1.5) {
+        float bottom = smoothstep(2.2 * density, 0.0, abs(p.y - (size.y - margin - 2.5 * density)));
+        color.rgb = mix(color.rgb, float4(accent).rgb * color.a, bottom * 0.65);
+    }
+
+    return half4(color);
+}
