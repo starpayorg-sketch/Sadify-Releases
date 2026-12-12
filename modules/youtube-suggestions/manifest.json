@@ -1,0 +1,801 @@
+{
+  "id": "youtube-suggestions",
+  "name": "YouTube Vibe & Suggestions",
+  "version": "3.0.0",
+  "author": "Sadify",
+  "url": "https://raw.githubusercontent.com/starpayorg-sketch/Sadify-Releases/main/modules/youtube-suggestions",
+  "website": "https://music.youtube.com",
+  "icon": "assets/icon.png",
+  "banner": "assets/banner.png",
+  "description": "Advanced standalone YouTube Music suggestion & vibe suite for Sadify. Features account-personalized strict mood/queue locking, live dual-shader 4-tab Vibe Studio, over-player interactive Tree Queue Radar sheet, Player Quick Tuner, and optional Cinematic Artist Hub.",
+  "category": "integrations",
+  "flairs": ["YouTube Engine", "Vibe Studio", "Queue Radar"],
+  "resources": ["home", "recommendations", "radio", "made_for_you", "playlists", "history"],
+  "engine": "youtube_innertube",
+  "settings": [
+    {
+      "key": "vibe_mode",
+      "label": "Vibe & emotion mode",
+      "type": "select",
+      "default": "auto",
+      "description": "Locks Home suggestions and Up Next radio into your personal taste for this mood.",
+      "options": [
+        { "value": "auto", "label": "Auto · Match your moment", "description": "Adapts to time of day, active playlist/song taste, night listens & skips" },
+        { "value": "energize", "label": "Energize · High energy", "description": "Filters workout, driving beat & power tracks tailored to your taste" },
+        { "value": "feel_good", "label": "Feel good · Bright & romantic", "description": "Warm, upbeat, feel-good & romantic cuts from your account" },
+        { "value": "chill", "label": "Chill · Relax & unwind", "description": "Acoustic, lofi, unplugged & laid-back grooves filtered cleanly" },
+        { "value": "emotional", "label": "Sad · Heartbreak & deep emotions", "description": "Strictly filtered sad/soulful tracks from your sad playlists & taste" },
+        { "value": "focus", "label": "Focus · Study & flow", "description": "Steady instrumental, ambient & calm focus sessions" },
+        { "value": "party", "label": "Party · Dance & club", "description": "Club, dance & party anthems matched to your taste" }
+      ]
+    },
+    {
+      "key": "account_priority",
+      "label": "Home feed order",
+      "type": "select",
+      "default": "youtube_first",
+      "options": [
+        { "value": "youtube_first", "label": "YouTube Account Home first", "description": "Places connected YouTube Quick Picks, Account Playlists & Mixes up front" },
+        { "value": "balanced", "label": "Blended with Local Library", "description": "Interleaves local listening shelves alongside YouTube recommendations" }
+      ]
+    },
+    {
+      "key": "discovery_balance",
+      "label": "Familiarity vs discovery",
+      "type": "select",
+      "default": "balanced",
+      "options": [
+        { "value": "balanced", "label": "Balanced", "description": "Blends saved YouTube favorites with RDAT & Related discoveries" },
+        { "value": "familiar", "label": "Comfort & Library", "description": "Prioritizes your YouTube likes, mood playlists & Familiar chips" },
+        { "value": "discover", "label": "Fresh Discovery", "description": "Leans on Discover/Deep Cuts radio chips & similar artists in your vibe" }
+      ]
+    },
+    {
+      "key": "seed_url",
+      "label": "YouTube seed URL (optional)",
+      "type": "text",
+      "default": "",
+      "hint": "https://music.youtube.com/playlist?list=... or watch?v=...",
+      "description": "Optional YouTube Music song, playlist, or channel URL to anchor mixes and Up Next."
+    },
+    {
+      "key": "studio_tab",
+      "label": "Default Vibe Studio tab",
+      "type": "select",
+      "default": "vibe",
+      "options": [
+        { "value": "vibe", "label": "Vibe & Mood" },
+        { "value": "library", "label": "YT & Library" },
+        { "value": "radar", "label": "Taste Radar" },
+        { "value": "tune", "label": "Engine & Tuning" }
+      ]
+    },
+    {
+      "key": "enable_artist_takeover",
+      "label": "Cinematic Artist Vibe page",
+      "type": "toggle",
+      "default": false,
+      "description": "Replaces Artist pages with blurred motion banner, expandable bio & quick artist radio."
+    }
+  ],
+  "actions": [
+    {
+      "title": "Tune Vibe & Suggestions",
+      "icon": "assets/ic_tuner.png",
+      "sheetPage": "vibe-quick-tuner"
+    },
+    {
+      "title": "Up Next Queue Radar",
+      "icon": "assets/ic_queue.png",
+      "openSheet": "vibe_queue_radar"
+    },
+    {
+      "title": "Open Vibe Studio",
+      "icon": "assets/ic_studio.png",
+      "page": "vibe-studio"
+    },
+    {
+      "title": "Similar YouTube Mix",
+      "icon": "assets/ic_mix.png",
+      "search": "{artist} {title} mix"
+    },
+    {
+      "title": "Artist Deep Cuts",
+      "icon": "assets/ic_artist.png",
+      "search": "{artist}"
+    },
+    {
+      "title": "Moods & Genres",
+      "icon": "assets/icon.png",
+      "route": "mood_and_genres"
+    },
+    {
+      "title": "App Manager & Home",
+      "icon": "assets/icon.png",
+      "route": "integrations"
+    }
+  ],
+  "sheets": {
+    "vibe_queue_radar": {
+      "look": "own",
+      "height": 0.86,
+      "corner": 28,
+      "veil": 0.62,
+      "padding": 18,
+      "handle": true,
+      "background": {
+        "type": "blurredcover",
+        "blur": 50,
+        "dim": 0.58
+      },
+      "blocks": [
+        {
+          "type": "row",
+          "gap": 12,
+          "blocks": [
+            {
+              "type": "image",
+              "image": "{cover}",
+              "width": 52,
+              "height": 52,
+              "corner": 12
+            },
+            {
+              "type": "column",
+              "gap": 2,
+              "blocks": [
+                { "type": "title", "size": 17, "weight": "bold" },
+                { "type": "artist", "size": 13 }
+              ]
+            },
+            {
+              "type": "image",
+              "image": "{nextCover}",
+              "width": 40,
+              "height": 40,
+              "corner": 10
+            }
+          ]
+        },
+        { "type": "space", "size": 8 },
+        {
+          "type": "visualizer",
+          "style": "wave",
+          "count": 28,
+          "height": 38,
+          "color": "accent",
+          "round": true
+        },
+        { "type": "space", "size": 8 },
+        {
+          "type": "queue",
+          "style": "tree",
+          "limit": 40,
+          "height": 340,
+          "times": true,
+          "numbers": true,
+          "showCurrent": true,
+          "showHistory": false,
+          "collapsible": true,
+          "reorder": true,
+          "remove": true,
+          "tap": "play"
+        },
+        { "type": "space", "size": 10 },
+        {
+          "type": "row",
+          "gap": 10,
+          "blocks": [
+            { "type": "button", "action": "shuffle", "size": 44 },
+            { "type": "button", "action": "like", "size": 44 },
+            { "type": "button", "action": "radio", "size": 44 },
+            { "type": "button", "action": "sleepTimer", "size": 44 },
+            { "type": "button", "action": "equalizer", "size": 44 }
+          ]
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "vibe-studio",
+      "title": "Vibe Studio",
+      "subtitle": "Account Mood Engine, Library & Queue Radar",
+      "icon": "assets/ic_studio.png",
+      "inSettings": true,
+      "background": {
+        "type": "shader",
+        "shader": "shaders/mood_backdrop.agsl",
+        "fallback": ["#18090F", "#09070B"]
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "image": "assets/banner.png",
+          "height": 144,
+          "corner": 22
+        },
+        {
+          "type": "heading",
+          "text": "YouTube Vibe Studio"
+        },
+        {
+          "type": "text",
+          "text": "Mode: {$vibe_mode} · Order: {$account_priority} · Discovery: {$discovery_balance}"
+        },
+        {
+          "type": "tabs",
+          "key": "studio_tab",
+          "glass": 22,
+          "corner": 18,
+          "tabs": [
+            { "value": "vibe", "label": "Vibe & Mood" },
+            { "value": "library", "label": "YT & Library" },
+            { "value": "radar", "label": "Taste Radar" },
+            { "value": "tune", "label": "Engine" }
+          ]
+        },
+        {
+          "type": "column",
+          "when": "studio_tab=vibe",
+          "gap": 12,
+          "blocks": [
+            {
+              "type": "card",
+              "glass": 24,
+              "corner": 22,
+              "padding": 14,
+              "blocks": [
+                {
+                  "type": "shader",
+                  "shader": "shaders/vibe_pulse.agsl",
+                  "height": 120,
+                  "corner": 16,
+                  "fallback": "#230A13"
+                },
+                { "type": "space", "size": 10 },
+                {
+                  "type": "nowPlaying",
+                  "glass": 14,
+                  "corner": 16,
+                  "showControls": true,
+                  "showLyrics": true
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Lock Mood Filter (Home + Queue)"
+            },
+            {
+              "type": "row",
+              "gap": 8,
+              "blocks": [
+                {
+                  "type": "button",
+                  "text": "Auto Moment",
+                  "icon": "assets/ic_studio.png",
+                  "filled": true,
+                  "corner": 18,
+                  "set": { "key": "vibe_mode", "value": "auto" }
+                },
+                {
+                  "type": "button",
+                  "text": "Sad & Deep",
+                  "icon": "assets/ic_tuner.png",
+                  "filled": false,
+                  "corner": 18,
+                  "set": { "key": "vibe_mode", "value": "emotional" }
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "gap": 8,
+              "blocks": [
+                {
+                  "type": "button",
+                  "text": "Energize",
+                  "filled": false,
+                  "corner": 18,
+                  "set": { "key": "vibe_mode", "value": "energize" }
+                },
+                {
+                  "type": "button",
+                  "text": "Feel Good",
+                  "filled": false,
+                  "corner": 18,
+                  "set": { "key": "vibe_mode", "value": "feel_good" }
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "gap": 8,
+              "blocks": [
+                {
+                  "type": "button",
+                  "text": "Relax & Chill",
+                  "filled": false,
+                  "corner": 18,
+                  "set": { "key": "vibe_mode", "value": "chill" }
+                },
+                {
+                  "type": "button",
+                  "text": "Focus Flow",
+                  "filled": false,
+                  "corner": 18,
+                  "set": { "key": "vibe_mode", "value": "focus" }
+                }
+              ]
+            },
+            {
+              "type": "button",
+              "text": "Party & Club Energy",
+              "filled": false,
+              "corner": 18,
+              "set": { "key": "vibe_mode", "value": "party" }
+            },
+            {
+              "type": "heading",
+              "text": "Account & Seed Controls"
+            },
+            { "type": "setting", "key": "account_priority" },
+            { "type": "setting", "key": "discovery_balance" },
+            { "type": "setting", "key": "seed_url" },
+            {
+              "type": "heading",
+              "text": "Quick Jump"
+            },
+            {
+              "type": "row",
+              "gap": 8,
+              "blocks": [
+                {
+                  "type": "button",
+                  "text": "Queue Radar",
+                  "icon": "assets/ic_queue.png",
+                  "filled": true,
+                  "corner": 18,
+                  "openSheet": "vibe_queue_radar"
+                },
+                {
+                  "type": "button",
+                  "text": "Similar Mix",
+                  "icon": "assets/ic_mix.png",
+                  "filled": false,
+                  "corner": 18,
+                  "search": "{nowArtist} {nowTitle} mix"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "gap": 8,
+              "blocks": [
+                {
+                  "type": "button",
+                  "text": "Moods & Genres",
+                  "filled": false,
+                  "corner": 18,
+                  "route": "mood_and_genres"
+                },
+                {
+                  "type": "button",
+                  "text": "Explore Feed",
+                  "filled": false,
+                  "corner": 18,
+                  "route": "explore"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "column",
+          "when": "studio_tab=library",
+          "gap": 12,
+          "blocks": [
+            {
+              "type": "searchBar",
+              "placeholder": "Search YouTube songs, mixes & artists",
+              "glass": 22,
+              "corner": 22
+            },
+            {
+              "type": "heading",
+              "text": "Speed Dial & Quick Picks"
+            },
+            {
+              "type": "speedDial",
+              "layout": "grid",
+              "columns": 3,
+              "limit": 9,
+              "corner": 14,
+              "empty": "Play or pin songs to light up Quick Picks"
+            },
+            {
+              "type": "heading",
+              "text": "Account & Mood Playlists"
+            },
+            {
+              "type": "playlists",
+              "source": "all",
+              "layout": "grid",
+              "columns": 2,
+              "limit": 24,
+              "corner": 16,
+              "empty": "Connect your YouTube account or save playlists to see them here"
+            },
+            {
+              "type": "heading",
+              "text": "Liked Songs Vault"
+            },
+            {
+              "type": "songs",
+              "source": "liked",
+              "layout": "list",
+              "limit": 20,
+              "searchable": true,
+              "glass": 18
+            }
+          ]
+        },
+        {
+          "type": "column",
+          "when": "studio_tab=radar",
+          "gap": 12,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Listening DNA & Radar"
+            },
+            {
+              "type": "stats",
+              "glass": 22,
+              "corner": 22,
+              "showLibrary": true
+            },
+            {
+              "type": "heading",
+              "text": "Heavy Rotation Artists"
+            },
+            {
+              "type": "artists",
+              "source": "library",
+              "layout": "row",
+              "limit": 15
+            },
+            {
+              "type": "heading",
+              "text": "Most Played Seeds"
+            },
+            {
+              "type": "songs",
+              "source": "top",
+              "layout": "list",
+              "limit": 12,
+              "numbers": true,
+              "glass": 18
+            },
+            {
+              "type": "heading",
+              "text": "Recent Plays"
+            },
+            {
+              "type": "songs",
+              "source": "recent",
+              "layout": "list",
+              "limit": 10,
+              "glass": 18
+            }
+          ]
+        },
+        {
+          "type": "column",
+          "when": "studio_tab=tune",
+          "gap": 12,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Playback & Queue Engine"
+            },
+            {
+              "type": "appSetting",
+              "key": "autoloadmore",
+              "glass": 20,
+              "corner": 20
+            },
+            {
+              "type": "appSetting",
+              "key": "persistentshuffle",
+              "glass": 20,
+              "corner": 20
+            },
+            {
+              "type": "appSetting",
+              "key": "skipblend",
+              "glass": 20,
+              "corner": 20
+            },
+            {
+              "type": "appSetting",
+              "key": "audionormalization",
+              "glass": 20,
+              "corner": 20
+            },
+            {
+              "type": "appSetting",
+              "key": "skipsilence",
+              "glass": 20,
+              "corner": 20
+            },
+            {
+              "type": "appSetting",
+              "key": "dynamictheme",
+              "glass": 20,
+              "corner": 20
+            },
+            {
+              "type": "heading",
+              "text": "Optional Visual Add-on"
+            },
+            { "type": "setting", "key": "enable_artist_takeover" },
+            {
+              "type": "heading",
+              "text": "Core Hubs"
+            },
+            {
+              "type": "settingsLink",
+              "target": "integrations",
+              "title": "App Manager & Home Slots",
+              "subtitle": "Manage Home & algorithm, Up next, and YouTube account routing",
+              "icon": "assets/icon.png",
+              "glass": 22,
+              "corner": 22
+            },
+            {
+              "type": "settingsLink",
+              "target": "audio_lab",
+              "title": "Audio Lab & Equalizer",
+              "subtitle": "Tune EQ curves, crossmix, and spatial sound",
+              "icon": "assets/ic_tuner.png",
+              "glass": 22,
+              "corner": 22
+            },
+            {
+              "type": "settingsLink",
+              "target": "modules",
+              "title": "Module Manager",
+              "subtitle": "Check module updates or manage installed packs",
+              "icon": "assets/ic_studio.png",
+              "glass": 22,
+              "corner": 22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vibe-quick-tuner",
+      "title": "Quick Vibe Tuner",
+      "subtitle": "Live Home & Queue mood lock",
+      "icon": "assets/ic_tuner.png",
+      "inSettings": false,
+      "background": {
+        "type": "fill",
+        "colors": ["#190B11", "#0B090E"]
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Tune Now Playing Vibe"
+        },
+        {
+          "type": "text",
+          "text": "Track: {nowTitle} · {nowArtist}\nLocked mood: {$vibe_mode} · Discovery: {$discovery_balance}"
+        },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "button",
+              "text": "Auto",
+              "filled": true,
+              "corner": 16,
+              "set": { "key": "vibe_mode", "value": "auto" }
+            },
+            {
+              "type": "button",
+              "text": "Sad",
+              "filled": false,
+              "corner": 16,
+              "set": { "key": "vibe_mode", "value": "emotional" }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "button",
+              "text": "Energize",
+              "filled": false,
+              "corner": 16,
+              "set": { "key": "vibe_mode", "value": "energize" }
+            },
+            {
+              "type": "button",
+              "text": "Feel Good",
+              "filled": false,
+              "corner": 16,
+              "set": { "key": "vibe_mode", "value": "feel_good" }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "button",
+              "text": "Chill",
+              "filled": false,
+              "corner": 16,
+              "set": { "key": "vibe_mode", "value": "chill" }
+            },
+            {
+              "type": "button",
+              "text": "Focus",
+              "filled": false,
+              "corner": 16,
+              "set": { "key": "vibe_mode", "value": "focus" }
+            },
+            {
+              "type": "button",
+              "text": "Party",
+              "filled": false,
+              "corner": 16,
+              "set": { "key": "vibe_mode", "value": "party" }
+            }
+          ]
+        },
+        { "type": "divider" },
+        {
+          "type": "heading",
+          "text": "Discovery Dial"
+        },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "button",
+              "text": "Familiar",
+              "filled": false,
+              "corner": 16,
+              "set": { "key": "discovery_balance", "value": "familiar" }
+            },
+            {
+              "type": "button",
+              "text": "Balanced",
+              "filled": true,
+              "corner": 16,
+              "set": { "key": "discovery_balance", "value": "balanced" }
+            },
+            {
+              "type": "button",
+              "text": "Fresh",
+              "filled": false,
+              "corner": 16,
+              "set": { "key": "discovery_balance", "value": "discover" }
+            }
+          ]
+        },
+        { "type": "space", "size": 4 },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "button",
+              "text": "Queue Radar",
+              "icon": "assets/ic_queue.png",
+              "filled": true,
+              "corner": 18,
+              "openSheet": "vibe_queue_radar"
+            },
+            {
+              "type": "button",
+              "text": "Vibe Studio",
+              "icon": "assets/ic_studio.png",
+              "filled": false,
+              "corner": 18,
+              "page": "vibe-studio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artist-vibe",
+      "title": "{title}",
+      "subtitle": "Artist Vibe Spotlight",
+      "icon": "assets/ic_artist.png",
+      "inSettings": false,
+      "replaces": "artist",
+      "when": "enable_artist_takeover",
+      "background": {
+        "type": "shader",
+        "shader": "shaders/mood_backdrop.agsl",
+        "fallback": ["#160910", "#08070B"]
+      },
+      "blocks": [
+        {
+          "type": "artistBanner",
+          "height": 290,
+          "corner": 24,
+          "edgeBlur": true,
+          "motion": true,
+          "showAvatar": true,
+          "showLogo": true,
+          "showStats": true,
+          "showActions": true,
+          "scrim": 0.28
+        },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "button",
+              "text": "Similar Mix",
+              "icon": "assets/ic_mix.png",
+              "filled": true,
+              "corner": 18,
+              "search": "{title} mix"
+            },
+            {
+              "type": "button",
+              "text": "Vibe Studio",
+              "icon": "assets/ic_studio.png",
+              "filled": false,
+              "corner": 18,
+              "page": "vibe-studio"
+            }
+          ]
+        },
+        {
+          "type": "bio",
+          "title": "About",
+          "maxLines": 4,
+          "expandable": true
+        },
+        {
+          "type": "heading",
+          "text": "Top Tracks"
+        },
+        {
+          "type": "songs",
+          "source": "subject",
+          "layout": "list",
+          "limit": 20,
+          "numbers": true
+        },
+        {
+          "type": "heading",
+          "text": "Albums & EPs"
+        },
+        {
+          "type": "albums",
+          "source": "subject",
+          "layout": "row",
+          "limit": 20,
+          "corner": 14
+        }
+      ]
+    }
+  ]
+}
