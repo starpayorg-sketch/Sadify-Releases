@@ -3,9 +3,9 @@
   "modules": [
     {
       "name": "YouTube Vibe & Suggestions",
-      "description": "CSS-styled & animated YouTube Music suite: Vibe Motion Player, liquid-glass nav bar, 2-col bubble grid menu, dual-shader Vibe Studio & live Up Next Queue Radar.",
+      "description": "Account-personalized YouTube Music suggestion & strict mood/queue engine — keeping Sadify's main UI untouched with frosted dual-shader Vibe Studio & Queue Radar.",
       "url": "https://raw.githubusercontent.com/starpayorg-sketch/Sadify-Releases/main/modules/youtube-suggestions/manifest.json",
-      "adds": ["integration", "look"],
+      "adds": ["integration"],
       "author": "Sadify"
     }
   ]
